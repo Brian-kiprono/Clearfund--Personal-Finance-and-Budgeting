@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "Account": {
+      "title": "Account",
+      "description": "User financial account (cash, checking, savings, mobile money, credit card)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["cash", "checking", "savings", "mobile_money", "credit_card", "other"] },
+        "provider": { "type": "string", "maxLength": 80 },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "openingBalanceMinor": { "type": "integer" },
+        "openingBalanceDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "archived": { "type": "boolean" },
+        "includeInBudget": { "type": "boolean" }
+      },
+      "required": ["id", "ownerId", "name", "type", "currency", "openingBalanceMinor", "openingBalanceDate"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial ledger entry stored in integer minor units",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense", "transfer", "refund", "adjustment"] },
+        "amountMinor": { "type": "integer", "minimum": 1 },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "accountId": { "type": "string" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "description": { "type": "string", "maxLength": 140 }
+      },
+      "required": ["id", "ownerId", "type", "amountMinor", "currency", "accountId", "date", "description"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Budget envelope or income category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 60 },
+        "kind": { "type": "string", "enum": ["expense", "income", "savings"] }
+      },
+      "required": ["id", "ownerId", "name", "kind"]
+    },
+    "BudgetPeriod": {
+      "title": "BudgetPeriod",
+      "description": "Monthly, weekly, or custom budget period",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "periodKey": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "currency": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "periodKey", "startDate", "endDate", "currency"]
+    },
+    "BudgetAllocation": {
+      "title": "BudgetAllocation",
+      "description": "Category envelope allocation within a budget period",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "budgetPeriodId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "allocatedMinor": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["id", "ownerId", "budgetPeriodId", "categoryId", "allocatedMinor"]
+    },
+    "RecurringRule": {
+      "title": "RecurringRule",
+      "description": "Recurring bill or income schedule",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 100 },
+        "amountMinor": { "type": "integer", "minimum": 1 },
+        "nextDueDate": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "title", "amountMinor", "nextDueDate"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "User savings goal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 80 },
+        "targetAmountMinor": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["id", "ownerId", "name", "targetAmountMinor"]
+    },
+    "SavingsContribution": {
+      "title": "SavingsContribution",
+      "description": "Deposit or withdrawal tracked against a savings goal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "goalId": { "type": "string" },
+        "amountMinor": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["id", "ownerId", "goalId", "amountMinor"]
+    },
+    "ExchangeRate": {
+      "title": "ExchangeRate",
+      "description": "Manual explicit exchange rate between two currencies",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "baseCurrency": { "type": "string" },
+        "quoteCurrency": { "type": "string" },
+        "rate": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "required": ["id", "ownerId", "baseCurrency", "quoteCurrency", "rate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/accounts/{accountId}": { "schema": "Account", "description": "User-owned accounts" },
+    "/users/{userId}/categories/{categoryId}": { "schema": "Category", "description": "User-owned categories" },
+    "/users/{userId}/transactions/{transactionId}": { "schema": "Transaction", "description": "User-owned transactions" },
+    "/users/{userId}/budgetPeriods/{periodId}": { "schema": "BudgetPeriod", "description": "User-owned budget periods" },
+    "/users/{userId}/budgetAllocations/{allocationId}": { "schema": "BudgetAllocation", "description": "User-owned envelope allocations" },
+    "/users/{userId}/recurringRules/{ruleId}": { "schema": "RecurringRule", "description": "User-owned recurring rules" },
+    "/users/{userId}/savingsGoals/{goalId}": { "schema": "SavingsGoal", "description": "User-owned savings goals" },
+    "/users/{userId}/savingsContributions/{contributionId}": { "schema": "SavingsContribution", "description": "User-owned goal contributions" },
+    "/users/{userId}/exchangeRates/{rateId}": { "schema": "ExchangeRate", "description": "User-owned exchange rates" }
+  }
+}

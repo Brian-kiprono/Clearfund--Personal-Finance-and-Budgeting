@@ -1,0 +1,6 @@
+{
+  "name": "Clearfund",
+  "description": "Local-first, multi-currency personal finance and envelope budgeting platform with KES default support and Firebase-ready cloud synchronization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

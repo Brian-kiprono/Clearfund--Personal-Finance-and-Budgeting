@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deny all access by default. Only authenticated owners can access their own /users/{userId} subtree.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasValidSyncMeta(userId) {
+      return request.resource.data.ownerId == userId
+        && request.resource.data.id is string
+        && request.resource.data.createdAt is string
+        && request.resource.data.updatedAt is string
+        && request.resource.data.version is int
+        && request.resource.data.version >= 1;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /accounts/{accountId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == accountId
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 80
+          && request.resource.data.currency is string
+          && request.resource.data.currency.size() == 3
+          && request.resource.data.openingBalanceMinor is int;
+        allow delete: if isOwner(userId);
+      }
+
+      match /categories/{categoryId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == categoryId
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60;
+        allow delete: if isOwner(userId);
+      }
+
+      match /transactions/{transactionId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == transactionId
+          && request.resource.data.amountMinor is int
+          && request.resource.data.amountMinor > 0
+          && request.resource.data.currency is string
+          && request.resource.data.currency.size() == 3
+          && request.resource.data.description is string
+          && request.resource.data.description.size() > 0
+          && request.resource.data.description.size() <= 140;
+        allow delete: if isOwner(userId);
+      }
+
+      match /budgetPeriods/{periodId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == periodId;
+        allow delete: if isOwner(userId);
+      }
+
+      match /budgetAllocations/{allocationId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == allocationId
+          && request.resource.data.allocatedMinor is int
+          && request.resource.data.allocatedMinor >= 0;
+        allow delete: if isOwner(userId);
+      }
+
+      match /recurringRules/{ruleId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == ruleId
+          && request.resource.data.amountMinor is int
+          && request.resource.data.amountMinor > 0;
+        allow delete: if isOwner(userId);
+      }
+
+      match /savingsGoals/{goalId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == goalId
+          && request.resource.data.targetAmountMinor is int
+          && request.resource.data.targetAmountMinor > 0;
+        allow delete: if isOwner(userId);
+      }
+
+      match /savingsContributions/{contributionId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == contributionId
+          && request.resource.data.amountMinor is int
+          && request.resource.data.amountMinor > 0;
+        allow delete: if isOwner(userId);
+      }
+
+      match /exchangeRates/{rateId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasValidSyncMeta(userId)
+          && request.resource.data.id == rateId
+          && request.resource.data.rate is number
+          && request.resource.data.rate > 0;
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

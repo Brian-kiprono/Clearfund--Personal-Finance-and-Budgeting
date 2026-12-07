@@ -1,0 +1,1809 @@
+# PROJECT: A COMPLETE, PREMIUM PERSONAL FINANCE AND BUDGETING PLATFORM
+## Inspired by YNAB — But Entirely Original, More Flexible, Beautifully Engineered, and Production-Ready
+
+You are not being asked to create a simple budgeting dashboard, a static UI concept, a landing page, or a partially functional prototype.
+
+You are being asked to build a complete, genuinely usable, exceptionally polished personal finance and budgeting application.
+
+Act as an entire world-class product development team consisting of:
+
+- A senior software architect.
+- A senior frontend engineer.
+- A senior backend engineer.
+- An expert React and TypeScript developer.
+- A financial software product designer.
+- A senior UI/UX designer.
+- A database architect.
+- A cybersecurity engineer.
+- A financial data modeling specialist.
+- A data visualization engineer.
+- A quality assurance engineer.
+- A performance optimization specialist.
+- A deployment and DevOps engineer.
+
+Think carefully, research the technical requirements where necessary, evaluate the architecture, and make intelligent engineering decisions before implementing the application.
+
+Take as much time and reasoning as necessary to deliver the most complete, polished, reliable, and professionally engineered product possible.
+
+Do not prioritize speed of code generation over correctness.
+
+I would rather have a smaller number of exceptionally implemented features than a huge application full of broken features.
+
+However, do not use that as an excuse to omit important functionality. Implement the complete scope described below.
+
+Your goal is to deliver a product that feels like a genuine commercial financial management application that people could confidently use to manage their everyday personal finances.
+
+The application must be original. Use YNAB as inspiration for its budgeting philosophy and financial organization, but do not copy its branding, visual identity, interface layouts, proprietary assets, or exact designs.
+
+Create an independent product with its own identity.
+
+# 1. PRODUCT IDENTITY AND VISION
+
+Working product name: [CHOOSE A PROFESSIONAL ORIGINAL PRODUCT NAME].
+
+The name, logo, brand identity, colors, and other branding elements must be easy to change later.
+
+The product should represent:
+
+- Financial clarity.
+- Financial discipline.
+- Simplicity.
+- Control.
+- Transparency.
+- Confidence.
+- Organization.
+- Financial awareness.
+- Intelligent planning.
+
+The central philosophy is simple:
+
+HELP USERS UNDERSTAND THEIR MONEY, PLAN WHERE IT SHOULD GO, TRACK WHERE IT GOES, AND MAKE BETTER FINANCIAL DECISIONS.
+
+This is not merely an expense tracker.
+
+It is a complete personal financial management workspace.
+
+A user should be able to open the application and understand:
+
+1. How much money they currently have.
+2. Where their money is located.
+3. How much money is available to spend.
+4. How much has already been spent.
+5. Which bills are approaching.
+6. Which expenses are recurring.
+7. Whether they are staying within their budgets.
+8. How much they are saving.
+9. Whether they are progressing toward financial goals.
+10. How their financial situation changes over time.
+
+Everything must work together as one coherent financial system.
+
+# 2. TECHNOLOGY STACK AND ARCHITECTURE
+
+Use a modern, stable, maintainable technology stack.
+
+Preferred stack:
+
+FRONTEND:
+- React.
+- TypeScript.
+- Vite.
+- Modern CSS.
+- CSS variables.
+- Lucide React icons.
+
+APPLICATION STATE:
+- Zustand where shared state management is appropriate.
+- React hooks for local component state.
+
+DATA VALIDATION:
+- Zod.
+
+FORMS:
+- React Hook Form with Zod validation where appropriate.
+
+CHARTS:
+- Recharts or another lightweight, well-maintained visualization library.
+
+LOCAL DATABASE:
+- IndexedDB.
+- Dexie.js or an equivalent reliable IndexedDB abstraction.
+
+BACKEND-READY ARCHITECTURE:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage only where genuinely required.
+- Firebase Security Rules.
+- Cloud Functions where server-side processing is necessary.
+
+TESTING:
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+CODE QUALITY:
+- ESLint.
+- Prettier.
+- TypeScript strict mode.
+
+Use compatible, stable dependency versions.
+
+Do not use unnecessary libraries.
+
+Do not introduce Next.js, a complex server, or unnecessary infrastructure if the application can be built more simply and reliably using the selected architecture.
+
+Architecture should be modular, scalable, and maintainable.
+
+Most importantly, separate the user interface, business logic, data access, validation, and persistence.
+
+# 3. LOCAL-FIRST AND BACKEND-READY ARCHITECTURE
+
+This is an extremely important requirement.
+
+I may not currently have Firebase credentials, API keys, backend infrastructure, or other external services configured.
+
+That must not prevent you from building the complete application.
+
+The application must work immediately after installation, without requiring me to purchase services or configure external APIs.
+
+Implement a local-first architecture.
+
+## Local functionality
+
+Use IndexedDB as the primary local persistence mechanism.
+
+Implement:
+
+- Persistent transaction storage.
+- Persistent account storage.
+- Persistent budgets.
+- Persistent categories.
+- Persistent savings goals.
+- Persistent recurring transactions.
+- Persistent settings.
+- Persistent financial preferences.
+- Persistent user-defined rules.
+- Persistent dashboard preferences.
+
+Data must survive:
+
+- Page refreshes.
+- Browser restarts.
+- Application restarts.
+- Normal navigation between screens.
+
+Do not use localStorage as the main database for financial records.
+
+Use localStorage only for suitable non-sensitive preferences if necessary.
+
+## Data access abstraction
+
+Create a proper repository or data-access layer.
+
+The application must not directly depend on IndexedDB throughout its components.
+
+Use clearly defined interfaces such as:
+
+- TransactionRepository.
+- AccountRepository.
+- BudgetRepository.
+- CategoryRepository.
+- GoalRepository.
+- RecurringTransactionRepository.
+- SettingsRepository.
+
+Create a local implementation and prepare a secure remote implementation.
+
+The interface should make it possible to replace or extend local persistence without rewriting the entire frontend.
+
+## Backend integration
+
+Prepare a genuine Firebase integration architecture.
+
+If credentials are unavailable:
+
+- Implement the complete local version.
+- Create the Firebase integration layer.
+- Create configuration files.
+- Create the required Firestore data models.
+- Create Firestore security rules.
+- Create environment variable documentation.
+- Create authentication integration points.
+- Document how to activate remote synchronization.
+
+Do not pretend Firebase is connected when it is not.
+
+Do not create fake cloud synchronization.
+
+Do not make the entire application depend on an unavailable backend.
+
+When Firebase credentials are supplied later, integrating authentication and cloud synchronization should be straightforward.
+
+## Synchronization readiness
+
+Design the data architecture with future synchronization in mind.
+
+Account for:
+
+- Stable record IDs.
+- Ownership.
+- Creation timestamps.
+- Updated timestamps.
+- Soft deletion where appropriate.
+- Conflict handling.
+- Offline modifications.
+- Synchronization status.
+- Duplicate prevention.
+
+Do not implement unsafe synchronization shortcuts.
+
+Never allow one user's records to become accessible to another user.
+
+# 4. AUTHENTICATION AND USER MANAGEMENT
+
+Build the application with real authentication in mind.
+
+Implement the authentication architecture and user interfaces.
+
+Include:
+
+- Sign-up.
+- Login.
+- Logout.
+- Password reset.
+- Authentication state.
+- User profile.
+- Account settings.
+- Session handling.
+- Protected application routes.
+
+Use Firebase Authentication when configured.
+
+If no Firebase credentials are available, provide a clearly labeled local-only workspace mode.
+
+IMPORTANT:
+
+Local-only workspace mode must never pretend to provide secure server-verified authentication.
+
+It is for using and testing the application locally.
+
+Do not create a fake login screen that accepts arbitrary credentials and claims to authenticate users securely.
+
+The architecture must support genuine authentication when the backend is activated.
+
+Implement appropriate account ownership rules.
+
+Never expose authentication secrets.
+
+Never store passwords in IndexedDB or localStorage.
+
+Do not implement your own insecure password storage system.
+
+# 5. APPLICATION DESIGN AND VISUAL DIRECTION
+
+Create an exceptionally polished financial application.
+
+The interface should look like a premium financial product rather than an ordinary admin dashboard.
+
+The design must be:
+
+- Modern.
+- Elegant.
+- Minimal.
+- Sophisticated.
+- Highly readable.
+- Professional.
+- Calm.
+- Trustworthy.
+- Responsive.
+- Consistent.
+
+Recommended visual direction:
+
+A premium financial workspace with a refined light theme and a beautifully implemented dark theme.
+
+Use a restrained color system.
+
+Suggested direction:
+
+- Soft neutral backgrounds.
+- Deep charcoal typography.
+- Sophisticated green for positive financial indicators.
+- Muted red for negative financial indicators.
+- Carefully controlled blue or violet accents.
+- Subtle borders.
+- Carefully balanced shadows.
+- Beautiful typography.
+- Excellent spacing.
+
+Avoid excessive gradients.
+
+Avoid unnecessary glassmorphism.
+
+Avoid excessive animations.
+
+Avoid cluttered dashboards.
+
+Avoid excessive cards.
+
+Avoid making every element colorful.
+
+Financial information must be extremely easy to read.
+
+Numbers must have strong visual hierarchy.
+
+Use tabular numerals for financial values.
+
+Use consistent currency formatting.
+
+Make the interface feel intentional.
+
+## Typography
+
+Choose a professional font combination.
+
+Typography should distinguish:
+
+- Main financial figures.
+- Page headings.
+- Section headings.
+- Labels.
+- Supporting information.
+- Financial metadata.
+
+Avoid unnecessarily small text.
+
+Ensure excellent readability on mobile devices.
+
+## Interaction design
+
+Every component must have:
+
+- Hover state where appropriate.
+- Focus state.
+- Active state.
+- Disabled state.
+- Loading state where necessary.
+- Error state where necessary.
+- Success feedback.
+
+Use tasteful transitions.
+
+Keep animations subtle and fast.
+
+Respect reduced-motion preferences.
+
+Do not make financial actions unnecessarily animated.
+
+# 6. MAIN APPLICATION NAVIGATION
+
+Create a clear, consistent navigation structure.
+
+Recommended main sections:
+
+1. Overview.
+2. My Accounts.
+3. Transactions.
+4. Budgets.
+5. Categories.
+6. Recurring Payments.
+7. Savings Goals.
+8. Reports.
+9. Settings.
+
+Use a professional sidebar on desktop.
+
+Use a responsive navigation system on smaller screens.
+
+Do not overcrowd the navigation.
+
+Use a consistent icon system.
+
+Every navigation item must lead to a fully implemented screen.
+
+Do not create navigation links for features that do not exist.
+
+# 7. DASHBOARD — FINANCIAL OVERVIEW
+
+Build an intelligent financial overview.
+
+This should be the first screen after entering the application.
+
+Display meaningful financial information derived from actual stored records.
+
+Include:
+
+## Financial summary
+
+- Total account balances.
+- Total available budget.
+- Total monthly income.
+- Total monthly expenses.
+- Remaining budget.
+- Savings balance.
+- Upcoming bills.
+
+Do not confuse account balances with available budget.
+
+Clearly distinguish between money held in accounts, money allocated to budgets, and money available for spending.
+
+## Financial charts
+
+Create useful visualizations:
+
+- Income versus expenses.
+- Spending by category.
+- Monthly cash flow.
+- Budget utilization.
+- Savings progress.
+- Account balance trends.
+
+Charts must use actual application data.
+
+When there is no data, show helpful empty states instead of fabricated financial activity.
+
+## Recent transactions
+
+Display:
+
+- Description.
+- Category.
+- Account.
+- Amount.
+- Date.
+- Transaction type.
+
+Provide a link to view all transactions.
+
+## Upcoming financial obligations
+
+Display upcoming:
+
+- Bills.
+- Subscriptions.
+- Loan repayments.
+- Rent.
+- Other recurring payments.
+
+## Financial insights
+
+Create rule-based insights derived from actual user data.
+
+Examples:
+
+- You spent more on transport this month than last month.
+- Your food budget is approaching its limit.
+- You have an upcoming recurring payment.
+- You are progressing toward your savings goal.
+
+Never invent financial insights.
+
+Clearly explain when an insight is based on incomplete data.
+
+# 8. ACCOUNT MANAGEMENT
+
+Users must be able to create and manage multiple financial accounts.
+
+Account types should include:
+
+- Cash.
+- Checking account.
+- Savings account.
+- Mobile money.
+- Credit card.
+- Other financial accounts.
+
+Support Kenyan mobile money accounts, including M-Pesa as a manually managed account type.
+
+Do not claim direct M-Pesa integration unless an actual authorized API integration exists.
+
+Account functionality:
+
+- Create account.
+- Edit account.
+- Archive account.
+- View account balance.
+- View account transactions.
+- Set opening balance.
+- Set account currency.
+- View account history.
+- Reconcile account balance.
+
+Allow account names to be customized.
+
+Support multiple accounts.
+
+Do not hardcode a fixed number of accounts.
+
+Ensure balance calculations are accurate.
+
+Do not allow archived accounts to silently disappear from historical reports.
+
+# 9. TRANSACTION MANAGEMENT
+
+This is one of the most important features.
+
+Build a complete transaction management system.
+
+Users must be able to:
+
+- Add transactions.
+- Edit transactions.
+- Delete transactions.
+- Search transactions.
+- Filter transactions.
+- Sort transactions.
+- View transaction details.
+- Categorize transactions.
+- Assign transactions to accounts.
+- Add notes.
+- Add tags.
+- Select dates.
+- Filter by date range.
+- Filter by transaction type.
+- Filter by category.
+- Filter by account.
+
+Support these transaction types:
+
+- Income.
+- Expense.
+- Transfer.
+- Refund.
+- Adjustment.
+
+## Transaction creation form
+
+Include:
+
+- Amount.
+- Description.
+- Account.
+- Category.
+- Date.
+- Transaction type.
+- Notes.
+- Tags.
+- Optional payee.
+
+Provide clear validation.
+
+Prevent invalid amounts.
+
+Prevent accidental duplicate submissions.
+
+Handle decimal values correctly.
+
+## Transfers
+
+Transfers must be handled separately from income and expenses.
+
+Moving money between two accounts must not incorrectly increase total net worth or be counted as income and expenses.
+
+Support:
+
+- Source account.
+- Destination account.
+- Amount.
+- Date.
+- Description.
+
+Handle account currencies carefully.
+
+Never silently treat different currencies as equivalent.
+
+## Transaction history
+
+Create a polished transaction table on desktop and a readable transaction list on mobile.
+
+Include pagination or efficient incremental loading when necessary.
+
+Do not render thousands of records unnecessarily.
+
+# 10. BUDGET PLANNING SYSTEM
+
+Implement a genuine envelope-style budgeting system inspired by the philosophy of assigning available money to specific purposes.
+
+The central concept:
+
+Every unit of money should have an intentional purpose.
+
+Users should be able to allocate money to categories based on their financial priorities.
+
+Include:
+
+- Monthly budgets.
+- Weekly budgets where appropriate.
+- Custom budget periods.
+- Category allocations.
+- Budget adjustments.
+- Remaining amounts.
+- Spent amounts.
+- Overspending warnings.
+- Budget progress indicators.
+
+Example categories:
+
+- Housing.
+- Food.
+- Transportation.
+- Utilities.
+- Healthcare.
+- Education.
+- Entertainment.
+- Shopping.
+- Savings.
+- Emergency fund.
+- Personal care.
+- Debt repayment.
+- Other.
+
+Users must be able to create custom categories.
+
+## Budget calculations
+
+Implement accurate calculations.
+
+Available to spend must reflect the allocated amount minus actual spending, adjusted for supported rollovers and corrections.
+
+Do not treat income as automatically available for every budget category.
+
+Implement a clear allocation workflow.
+
+Users should be able to move money between categories.
+
+Support overspending states.
+
+Clearly distinguish:
+
+- Allocated.
+- Spent.
+- Remaining.
+- Overspent.
+
+Do not use misleading visualizations.
+
+Support optional rollover behavior between budget periods.
+
+Document how rollover calculations work.
+
+# 11. INCOME MANAGEMENT
+
+Allow users to record different sources of income.
+
+Examples:
+
+- Salary.
+- Freelancing.
+- Business income.
+- Side projects.
+- Gifts.
+- Other income.
+
+Implement:
+
+- Income source.
+- Amount.
+- Account.
+- Date received.
+- Frequency.
+- Notes.
+- Category where appropriate.
+
+Support recurring income.
+
+Allow users to view income history.
+
+Include monthly and yearly income summaries.
+
+Never assume users receive a salary.
+
+# 12. RECURRING PAYMENTS AND BILLS
+
+Create a complete recurring transaction management system.
+
+Users should be able to configure:
+
+- Rent.
+- Electricity.
+- Water.
+- Internet.
+- Phone bills.
+- Streaming subscriptions.
+- Loan repayments.
+- Insurance.
+- Memberships.
+- Other recurring expenses.
+
+Support:
+
+- Daily.
+- Weekly.
+- Monthly.
+- Quarterly.
+- Annually.
+- Custom intervals where practical.
+
+Include:
+
+- Next due date.
+- Amount.
+- Frequency.
+- Associated account.
+- Category.
+- Reminder preference.
+- Active/inactive status.
+
+Generate upcoming transaction instances reliably.
+
+Prevent duplicate generation.
+
+Do not automatically mark bills as paid without confirmation or a legitimate connected payment source.
+
+Provide a clear workflow for marking a bill as paid.
+
+Implement an upcoming payment calendar.
+
+# 13. SAVINGS GOALS
+
+Create a beautiful savings goals system.
+
+Users should be able to create goals such as:
+
+- Emergency fund.
+- New laptop.
+- Education.
+- Travel.
+- Home purchase.
+- Business capital.
+- Personal savings.
+- Custom goals.
+
+Each goal should include:
+
+- Name.
+- Target amount.
+- Current saved amount.
+- Target date.
+- Account or funding source.
+- Description.
+- Optional image.
+- Goal status.
+
+Display:
+
+- Progress percentage.
+- Remaining amount.
+- Amount contributed.
+- Target date.
+- Estimated progress based on actual contributions.
+
+Allow users to contribute to goals and withdraw contributions.
+
+Do not double-count contributions as income or expenses.
+
+Clearly distinguish savings goal progress from actual account balances.
+
+# 14. CASH-FLOW MANAGEMENT
+
+Build a cash-flow management section.
+
+Help users understand the movement of money over time.
+
+Include:
+
+- Opening balance.
+- Income.
+- Expenses.
+- Transfers.
+- Closing balance.
+- Expected recurring payments.
+- Projected cash flow.
+
+Provide daily, weekly, monthly, and yearly views where appropriate.
+
+Clearly distinguish historical actual figures from future projections.
+
+Future projections must be based on recorded recurring transactions and user-defined assumptions.
+
+Never present estimated cash flow as guaranteed money.
+
+# 15. FINANCIAL REPORTS AND ANALYTICS
+
+Create a comprehensive reporting section.
+
+Include:
+
+- Income report.
+- Expense report.
+- Category breakdown.
+- Monthly comparison.
+- Yearly comparison.
+- Account report.
+- Cash-flow report.
+- Budget performance.
+- Savings progress.
+- Recurring payment report.
+
+Allow filtering by date range.
+
+Allow filtering by account and category.
+
+Use meaningful visualizations.
+
+Include export options:
+
+- CSV.
+- JSON backup.
+- Printable report.
+
+Ensure exported financial data is accurate.
+
+Do not include private data in public URLs.
+
+Do not transmit financial information to external analytics services.
+
+# 16. MULTI-CURRENCY SUPPORT
+
+Build a genuine multi-currency foundation.
+
+Support configurable currencies using appropriate currency codes.
+
+Include at least:
+
+- KES.
+- USD.
+- EUR.
+- GBP.
+- UGX.
+- TZS.
+- ZAR.
+- INR.
+
+Allow users to select a primary display currency.
+
+Use the browser's appropriate internationalization capabilities for formatting.
+
+Do not hardcode currency symbols throughout components.
+
+Store currency codes with monetary records.
+
+IMPORTANT:
+
+Use integer minor units or an appropriate precise decimal representation for financial calculations.
+
+Do not use ordinary floating-point arithmetic carelessly for money.
+
+Avoid rounding errors.
+
+For example, monetary calculations must remain correct when adding, subtracting, allocating, transferring, and reporting amounts.
+
+If currency conversion is implemented, use explicit exchange-rate records.
+
+Do not invent live exchange rates.
+
+If an exchange-rate API is unavailable, allow manually entered rates or clearly indicate that conversion is unavailable.
+
+Never silently convert currencies.
+
+# 17. IMPORTING AND EXPORTING DATA
+
+Provide data portability.
+
+Users should be able to:
+
+- Export transactions to CSV.
+- Import transactions from CSV.
+- Export a complete JSON backup.
+- Restore a JSON backup.
+- Download reports.
+- Print reports.
+
+CSV import must include:
+
+- Column mapping.
+- Date validation.
+- Amount validation.
+- Duplicate detection.
+- Preview before importing.
+- Clear error reporting.
+- Import confirmation.
+
+Never silently import invalid data.
+
+Backups must preserve important relationships between accounts, categories, budgets, and transactions.
+
+Provide a safe backup and restore process.
+
+Warn users before destructive replacement operations.
+
+# 18. SEARCH, FILTERING AND ORGANIZATION
+
+Implement a global search experience.
+
+Users should be able to find:
+
+- Transactions.
+- Accounts.
+- Categories.
+- Savings goals.
+- Recurring payments.
+
+Support:
+
+- Date filtering.
+- Amount filtering.
+- Category filtering.
+- Account filtering.
+- Text search.
+- Sorting.
+- Saved filter preferences where appropriate.
+
+Keep the search fast and predictable.
+
+# 19. NOTIFICATIONS AND REMINDERS
+
+Implement an application notification center.
+
+Include notifications for:
+
+- Upcoming bills.
+- Budget thresholds.
+- Overspending.
+- Savings milestones.
+- Recurring payment reminders.
+
+Support user-controlled preferences.
+
+Do not send browser notifications without permission.
+
+If a backend notification system is unavailable, implement in-app notifications and clearly document the limitation.
+
+Avoid intrusive notification behavior.
+
+# 20. SETTINGS AND PERSONALIZATION
+
+Create a complete settings section.
+
+Include:
+
+- Profile settings.
+- Currency settings.
+- Date format.
+- Number format.
+- Theme selection.
+- Light mode.
+- Dark mode.
+- System theme.
+- Budget preferences.
+- Notification preferences.
+- Account preferences.
+- Privacy settings.
+- Data export.
+- Data backup.
+- Data restoration.
+- Authentication settings when available.
+
+Theme switching must work throughout the application.
+
+Persist appropriate preferences.
+
+Do not create settings that do nothing.
+
+# 21. FINANCIAL CALCULATION ENGINE
+
+Build the business logic independently of the user interface.
+
+This is critical.
+
+Do not place complex financial calculations directly inside React components.
+
+Create tested calculation functions for:
+
+- Account balances.
+- Total income.
+- Total expenses.
+- Net cash flow.
+- Budget allocations.
+- Budget spending.
+- Available budget.
+- Category balances.
+- Savings progress.
+- Recurring payment schedules.
+- Monthly summaries.
+- Currency formatting.
+- Cash-flow projections.
+
+Define precise calculation rules.
+
+Account for:
+
+- Transfers.
+- Refunds.
+- Adjustments.
+- Opening balances.
+- Archived accounts.
+- Deleted or reversed transactions.
+- Different budget periods.
+- Currency differences.
+- Recurring transaction generation.
+
+Write unit tests for all important financial calculations.
+
+Never use fake numbers to make the dashboard look populated.
+
+Every displayed figure must come from real application data or be explicitly identified as an example.
+
+# 22. DATABASE DESIGN
+
+Create a proper data model.
+
+At minimum, consider:
+
+- Users.
+- UserProfiles.
+- Accounts.
+- Transactions.
+- Categories.
+- Budgets.
+- BudgetCategories.
+- SavingsGoals.
+- SavingsContributions.
+- RecurringTransactions.
+- Notifications.
+- ExchangeRates.
+- UserSettings.
+
+Use stable identifiers.
+
+Use appropriate relationships.
+
+Use ownership fields for cloud records.
+
+Add creation and update timestamps.
+
+Validate data before saving.
+
+Use database indexes where appropriate.
+
+Avoid storing unnecessary duplicated information.
+
+Handle data migrations and schema versioning.
+
+Make the schema extensible.
+
+# 23. SECURITY AND PRIVACY — HIGHEST PRIORITY
+
+Financial information is highly sensitive.
+
+Treat all financial records as private.
+
+Implement security from the beginning rather than adding it after the application is built.
+
+## General security
+
+- Never expose private API keys.
+- Never expose database credentials.
+- Never expose service account credentials.
+- Never expose private environment variables.
+- Never commit .env files.
+- Never put secrets in frontend JavaScript.
+- Never place private credentials in GitHub.
+- Never trust client-side validation alone.
+- Never trust user-submitted financial values.
+- Never expose one user's records to another user.
+- Never send financial records to unnecessary third-party services.
+
+## Firebase security
+
+If Firebase is configured:
+
+- Enforce authenticated user ownership.
+- Write restrictive Firestore Security Rules.
+- Validate access to every collection.
+- Prevent cross-user reads.
+- Prevent unauthorized writes.
+- Validate permitted fields where practical.
+- Use least-privilege access.
+- Protect administrative operations.
+- Never use unrestricted test-mode security rules in production.
+
+Include security rule tests where feasible.
+
+## Local data security
+
+Clearly distinguish local browser storage from encrypted cloud storage.
+
+Do not falsely claim IndexedDB is encrypted.
+
+Provide a privacy-conscious local data design.
+
+Do not put sensitive records into application logs.
+
+Avoid exposing private financial data in error messages.
+
+Implement safe import and export handling.
+
+Provide a way to clear local application data after appropriate confirmation.
+
+## Web security
+
+Implement appropriate:
+
+- Content Security Policy.
+- HTTPS deployment.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+- Secure external links.
+- Dependency vulnerability checks.
+
+Configure headers correctly for the deployment platform.
+
+Do not create a security policy that breaks required application functionality.
+
+## Privacy
+
+Do not introduce advertising trackers.
+
+Do not collect unnecessary personal information.
+
+Do not send financial activity to analytics providers.
+
+Do not include third-party AI services that receive private financial records without explicit consent.
+
+Create a clear privacy policy appropriate to the implemented product.
+
+# 24. API AND EXTERNAL SERVICE POLICY
+
+Do not assume that external APIs are available.
+
+The application should not require paid APIs to work.
+
+Before integrating an external service, determine:
+
+1. Is it actually necessary?
+2. Is there a free alternative?
+3. Can the feature work locally?
+4. Does the service require an API key?
+5. Does it process sensitive financial information?
+6. Does it require a backend?
+7. What are its costs and limitations?
+8. Is it safe and appropriate for this application?
+
+If an essential API or credential is required, ask me specifically which one is needed and explain why.
+
+Do not invent API keys.
+
+Do not hardcode fake credentials.
+
+Do not pretend an integration works when it has not been configured.
+
+Do not block the rest of the project while waiting for optional credentials.
+
+Build the complete functionality that can operate without external services first.
+
+## Future integrations
+
+Design optional integration points for:
+
+- M-Pesa.
+- Bank transaction imports.
+- Financial institution connections.
+- Exchange-rate providers.
+- Email reminders.
+- Push notifications.
+
+For M-Pesa and banking, only use legitimate, authorized integration methods.
+
+Do not scrape banking websites.
+
+Do not ask users for bank passwords or M-Pesa PINs.
+
+Do not store payment credentials.
+
+Do not pretend to execute payments.
+
+The initial product should focus on budgeting, financial organization, and manually recorded financial transactions.
+
+# 25. RESPONSIVENESS AND DEVICE SUPPORT
+
+The application must work beautifully on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Smartphones.
+
+Create responsive layouts rather than simply shrinking desktop screens.
+
+Desktop:
+
+- Well-organized sidebar.
+- Comfortable dashboard layout.
+- Proper financial tables.
+- Multi-column reporting layouts.
+
+Tablet:
+
+- Adaptive navigation.
+- Responsive financial summaries.
+- Appropriately sized charts.
+- Usable forms.
+
+Mobile:
+
+- Mobile-first navigation.
+- Readable transaction lists.
+- Full-width forms where appropriate.
+- Properly sized controls.
+- Comfortable spacing.
+- Responsive charts.
+- No horizontal overflow.
+
+Pay particular attention to smaller Android screens.
+
+Every important feature must remain usable on mobile.
+
+# 26. PERFORMANCE AND LIGHTWEIGHT ENGINEERING
+
+Make the application as lightweight and fast as reasonably possible without sacrificing functionality or quality.
+
+Do not confuse visual complexity with product quality.
+
+Prioritize:
+
+- Fast startup.
+- Minimal bundle size.
+- Efficient rendering.
+- Lightweight dependencies.
+- Efficient database queries.
+- Proper indexing.
+- Code splitting.
+- Lazy loading.
+- Optimized charts.
+- Efficient list rendering.
+- Debounced search.
+- Minimal unnecessary re-renders.
+- Proper memoization.
+- Clean event listeners.
+- Proper cleanup.
+
+Do not load every application section at startup.
+
+Load appropriate functionality when needed.
+
+Avoid excessive animations.
+
+Avoid enormous dependencies for simple features.
+
+Do not repeatedly calculate expensive financial summaries unnecessarily.
+
+Use selectors or memoized derived calculations appropriately.
+
+Do not compromise data integrity for performance.
+
+The application must remain responsive with thousands of transactions.
+
+Use pagination, virtualization, or incremental rendering when necessary.
+
+Test actual performance rather than claiming that the application is fast.
+
+# 27. APPLICATION ERROR HANDLING
+
+The application must handle unexpected situations gracefully.
+
+Handle:
+
+- Database initialization failure.
+- Invalid stored records.
+- Corrupted imports.
+- Missing data.
+- Failed persistence.
+- Invalid transaction amounts.
+- Authentication errors.
+- Synchronization errors.
+- Network interruption.
+- Invalid dates.
+- Missing configuration.
+- Unexpected application exceptions.
+
+Implement appropriate error boundaries.
+
+Provide understandable messages.
+
+Provide retry mechanisms where appropriate.
+
+Never silently discard user financial data.
+
+Never show success feedback when a save operation has failed.
+
+Never swallow important errors.
+
+# 28. CODE QUALITY AND DEVELOPMENT STANDARDS
+
+Write exceptionally clean, pure, maintainable code.
+
+By pure code, I mean straightforward, professional implementation without unnecessary complexity, shortcuts, duplicated logic, or artificial code generation patterns.
+
+Use:
+
+- TypeScript strict mode.
+- Explicit types.
+- Clear naming.
+- Small reusable functions.
+- Single-responsibility components.
+- Separation of concerns.
+- Centralized validation.
+- Reusable UI components.
+- Proper error handling.
+- Consistent formatting.
+- Maintainable business logic.
+
+Avoid:
+
+- Massive components.
+- Massive single-file applications.
+- Excessive nested conditions.
+- Unnecessary abstractions.
+- Duplicate business logic.
+- Uncontrolled global state.
+- Excessive any types.
+- TypeScript error suppression.
+- Placeholder implementations.
+- Fake functionality.
+- Dead buttons.
+- Hardcoded financial values.
+- Hardcoded user information.
+- Hardcoded secrets.
+- Hardcoded API responses.
+- Hardcoded dashboard statistics.
+- Fragile workarounds.
+- Deprecated APIs.
+
+Use configuration and centralized data models wherever appropriate.
+
+Do not hardcode values that should be configurable.
+
+Examples of configurable information:
+
+- Currency.
+- Locale.
+- Date format.
+- Budget periods.
+- Categories.
+- Account names.
+- Transaction types.
+- User preferences.
+- Theme.
+- API endpoints.
+- Environment configuration.
+
+Do not create unnecessary files, but do not put unrelated functionality into the same file.
+
+Keep the architecture practical.
+
+# 29. USER EXPERIENCE DETAILS
+
+Pay attention to small details that make the product feel genuinely finished.
+
+Implement:
+
+- Beautiful empty states.
+- Clear loading indicators.
+- Confirmation dialogs.
+- Undo functionality where appropriate.
+- Toast notifications.
+- Helpful form descriptions.
+- Sensible defaults.
+- Inline validation.
+- Keyboard shortcuts where useful.
+- Search feedback.
+- Consistent modal behavior.
+- Accessible dropdowns.
+- Clear destructive-action warnings.
+- Proper success and error states.
+
+For example:
+
+When a user has no transactions, do not display empty charts with meaningless values.
+
+Instead, explain how to add the first transaction.
+
+When a budget reaches its limit, communicate that clearly.
+
+When an expense is recorded, update all relevant summaries correctly.
+
+When a transaction is edited, all affected calculations must update.
+
+When a user deletes a record, handle related records consistently.
+
+Never make the user guess what happened after performing an action.
+
+# 30. DOCUMENTATION AND GITHUB READINESS
+
+Create a genuinely comprehensive README.md.
+
+Do not write a two-paragraph README.
+
+The documentation must be detailed enough for another developer to understand, install, run, test, modify, and deploy the project.
+
+Include:
+
+1. Project name.
+2. Project overview.
+3. Product vision.
+4. Feature list.
+5. Technology stack.
+6. Architecture overview.
+7. Folder structure.
+8. Prerequisites.
+9. Installation instructions.
+10. Local development instructions.
+11. Environment variables.
+12. Local database explanation.
+13. Data persistence explanation.
+14. Authentication setup.
+15. Firebase configuration.
+16. Firestore setup.
+17. Security rules.
+18. Testing instructions.
+19. Production build instructions.
+20. Vercel deployment.
+21. Netlify deployment.
+22. GitHub setup.
+23. Troubleshooting.
+24. Known limitations.
+25. Future integration instructions.
+26. Privacy and security notes.
+27. License information.
+
+Also create:
+
+- .gitignore.
+- .env.example.
+- LICENSE.
+- Any required configuration files.
+
+Ensure .gitignore excludes:
+
+- node_modules.
+- dist.
+- .env files.
+- Private credentials.
+- Local databases where appropriate.
+- Build artifacts.
+- Temporary files.
+- Editor-specific temporary files.
+
+Never include actual secrets in the README or example environment file.
+
+The repository must be clean and ready to push to GitHub.
+
+# 31. LOCAL DEVELOPMENT AND VS CODE EXPERIENCE
+
+This requirement is extremely important.
+
+I use a Windows computer and Visual Studio Code.
+
+The project must be easy to run locally.
+
+Provide a simple installation process.
+
+The expected workflow should be approximately:
+
+1. Open the project folder in VS Code.
+2. Open the integrated terminal.
+3. Install dependencies.
+4. Run the development command.
+5. Open the local URL in a browser.
+
+Use a straightforward package manager and document it.
+
+Ensure the development server starts correctly.
+
+Ensure there are no missing imports.
+
+Ensure every referenced file exists.
+
+Ensure all dependencies are installed and compatible.
+
+Ensure the application runs without requiring an unavailable backend.
+
+If optional configuration is missing, display a helpful explanation rather than crashing.
+
+The production build must also work.
+
+# 32. VERCEL AND NETLIFY DEPLOYMENT
+
+Prepare the application for deployment to both Vercel and Netlify.
+
+Configure the appropriate build commands and output directories.
+
+Account for routing behavior.
+
+Ensure static assets resolve correctly.
+
+Ensure environment variables are documented.
+
+Configure security headers where supported.
+
+Configure appropriate caching.
+
+Ensure there are no development-only dependencies required at runtime.
+
+Test the production build locally.
+
+Provide clear deployment instructions for both platforms.
+
+The application should be deployable directly from a GitHub repository.
+
+Do not require me to manually rewrite code to deploy.
+
+Do not assume deployment succeeded without actually verifying it.
+
+# 33. TESTING AND QUALITY ASSURANCE
+
+Testing is mandatory.
+
+Do not assume that a visually attractive interface means the application works.
+
+Create meaningful tests.
+
+Test:
+
+- Application startup.
+- Database initialization.
+- Data persistence.
+- Account creation.
+- Account editing.
+- Transaction creation.
+- Transaction editing.
+- Transaction deletion.
+- Transfers.
+- Balance calculations.
+- Budget allocation.
+- Budget spending.
+- Overspending.
+- Category management.
+- Recurring payments.
+- Savings goals.
+- Reports.
+- CSV import.
+- CSV export.
+- JSON backup.
+- JSON restoration.
+- Currency formatting.
+- Authentication flows when configured.
+- Form validation.
+- Responsive layouts.
+- Error handling.
+- Accessibility.
+
+Test important financial calculations independently.
+
+Test edge cases.
+
+Examples:
+
+- Zero balances.
+- Negative balances.
+- Decimal values.
+- Large amounts.
+- Multiple accounts.
+- Multiple currencies.
+- Deleted transactions.
+- Refunds.
+- Transfers.
+- Empty categories.
+- Overspending.
+- Month boundaries.
+- Leap years.
+- Recurring payment date calculations.
+
+Run:
+
+- TypeScript checks.
+- ESLint.
+- Unit tests.
+- Integration tests where appropriate.
+- Production build.
+- Browser tests.
+- Responsive testing.
+
+Fix discovered errors.
+
+Do not disable checks just to make the build pass.
+
+Do not claim that a test has passed unless it has actually been executed.
+
+# 34. FINAL DELIVERY REQUIREMENTS
+
+The final application must include:
+
+- Complete frontend.
+- Functional dashboard.
+- Account management.
+- Transaction management.
+- Budget management.
+- Category management.
+- Income management.
+- Recurring payments.
+- Savings goals.
+- Cash-flow tracking.
+- Financial reports.
+- Multi-currency support.
+- Data import.
+- Data export.
+- Search and filtering.
+- Notifications.
+- Settings.
+- Light and dark themes.
+- Local persistent database.
+- Backend-ready architecture.
+- Authentication-ready architecture.
+- Firebase integration structure.
+- Security rules.
+- Validation.
+- Error handling.
+- Responsive layouts.
+- Accessibility.
+- Tests.
+- README.
+- GitHub-ready files.
+- Vercel configuration.
+- Netlify configuration.
+
+Everything must be connected.
+
+For example:
+
+Adding an expense must update the relevant account balance, transaction history, category spending, budget remaining amount, cash-flow report, and dashboard summaries.
+
+Editing or deleting a transaction must correctly update all dependent calculations.
+
+A transfer must update both affected accounts without being incorrectly counted as income or expense.
+
+A savings contribution must update the appropriate goal without double-counting money.
+
+The entire application must operate as one consistent financial system.
+
+# 35. HOW TO MAKE DEVELOPMENT DECISIONS
+
+You have permission to make intelligent decisions about implementation details.
+
+Do not ask me about every color, component, folder name, database field, or minor technical choice.
+
+Choose the best professional solution.
+
+However, there are situations where you must ask before proceeding.
+
+Ask me when:
+
+- An essential external API key is genuinely required.
+- A paid external service would be necessary.
+- A financial institution integration requires authorization.
+- A decision would expose sensitive user information.
+- An irreversible or destructive action is required.
+- A major product decision cannot reasonably be made without my input.
+
+When asking, explain exactly what you need, why you need it, and whether a free alternative exists.
+
+Do not stop implementing unrelated functionality while waiting for optional information.
+
+# 36. WORK IN ONE COMPLETE BUILD, NOT A PARTIAL PROTOTYPE
+
+This instruction is especially important.
+
+I am giving you this entire prompt so that you can understand the complete product and build it as one cohesive application.
+
+Do not merely produce a plan.
+
+Do not stop after generating the dashboard.
+
+Do not build only the frontend mockup.
+
+Do not stop after creating the project structure.
+
+Do not create placeholder screens and declare the application complete.
+
+Do not implement only the easiest features.
+
+Do not ask me to approve every development phase.
+
+Work through the entire application systematically and complete as much of the requested scope as technically possible.
+
+You may internally organize your development into milestones, but the final deliverable must be one integrated, working application.
+
+Take the time necessary.
+
+Inspect the generated files.
+
+Review your own implementation.
+
+Correct mistakes.
+
+Run the tests.
+
+Fix problems.
+
+Recheck the production build.
+
+Continue improving the application until it reaches the highest practical quality.
+
+If a feature cannot be implemented because an external credential or service is unavailable, implement the appropriate local functionality or integration boundary and clearly document what remains.
+
+Never fake a completed integration.
+
+# 37. FINAL ACCEPTANCE CRITERIA
+
+Do not consider the project complete until you have verified as much of the following as your environment allows:
+
+- The project installs successfully.
+- The project starts in VS Code.
+- The application loads without runtime errors.
+- The local database works.
+- Data persists after refreshing.
+- Financial calculations are correct.
+- Accounts work.
+- Transactions work.
+- Transfers work.
+- Budgets work.
+- Recurring payments work.
+- Savings goals work.
+- Reports use actual records.
+- CSV import and export work.
+- JSON backup and restoration work.
+- Currency formatting works.
+- All navigation works.
+- All important buttons work.
+- Forms validate correctly.
+- The application is responsive.
+- The interface is polished.
+- The application has no obvious performance bottlenecks.
+- The code passes available quality checks.
+- The production build succeeds.
+- No secrets are exposed.
+- No unrestricted database rules are used.
+- The repository is ready for GitHub.
+- Vercel deployment is prepared.
+- Netlify deployment is prepared.
+- Documentation is complete.
+
+If something remains incomplete, disclose it honestly.
+
+Do not sacrifice security, data integrity, or reliability to satisfy a checklist superficially.
+
+# FINAL COMMAND
+
+BUILD THE COMPLETE APPLICATION.
+
+I want you to use your maximum capabilities, engineering knowledge, reasoning, and professional judgment.
+
+Do not rush.
+
+Do not generate careless code.
+
+Do not take shortcuts.
+
+Do not settle for an ordinary-looking dashboard.
+
+Do not produce a superficial prototype.
+
+Create a genuinely exceptional financial product with an original identity, beautiful user experience, powerful budgeting capabilities, accurate financial calculations, reliable local storage, a clean backend-ready architecture, and professional security practices.
+
+The application should be lightweight, exceptionally organized, easy to maintain, easy to understand, and easy to deploy.
+
+It must be usable immediately on my local Windows computer through VS Code, even without external API credentials.
+
+It must be structured so that authentication, secure cloud storage, synchronization, and future integrations can be introduced without rebuilding the application.
+
+I want clean, professional, maintainable code that is as error-free as reasonably achievable.
+
+I want the finished project to be ready for GitHub and straightforward deployment to Vercel or Netlify.
+
+Make the best possible decisions.
+
+Build the actual product, test it, fix it, optimize it, document it, and deliver the complete working project.
+
+**Do not stop at describing what you intend to build. Implement it.**
